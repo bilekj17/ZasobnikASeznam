@@ -49,6 +49,7 @@ public class Zasobnik {
             while(!vstup.equals("0")){
                 System.out.println("Zadej 1 pro filtrování podle nazvu");
                 System.out.println("Zadej 2 pro filtrování podle barvy");
+                System.out.println("Zadej 3 pro filtrování podle obojího");
                 System.out.println("Zadej 0 pro vracení k puvodnímu menu");
                 vstup = in.nextLine();
 
@@ -73,6 +74,19 @@ public class Zasobnik {
                                 System.out.println(dataB.toString());
                             }
                             dataB = dataB.getNext();
+                        }
+                        break;
+                    case "3":
+                        System.out.println("Zadej nazev ozdoby");
+                        String nazevv = in.nextLine();
+                        System.out.println("Zadej barvu ozdoby");
+                        String barvaa = in.nextLine();
+                        Ozdoba dataV = top;
+                        while(dataV != null){
+                            if (dataV.getBarva().equals(barvaa) && dataV.getNazev().equals(nazevv)){
+                                System.out.println(dataV.toString());
+                            }
+                            dataV = dataV.getNext();
                         }
                         break;
                     case "0":
